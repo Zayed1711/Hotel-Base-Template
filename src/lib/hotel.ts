@@ -3,9 +3,10 @@
 import * as hotelKollol from "@/hotels/hotel-kollol";
 import * as hotelSeaShore from "@/hotels/hotel-sea-shore";
 import * as whiteOrchid from "@/hotels/white-orchid";
+import * as hotelBaseTemplate from "@/hotels/hotel-base-template";
 import * as yourHotel from "@/hotels/your-hotel";
 
-const PROFILES = { "white-orchid": whiteOrchid, "hotel-sea-shore": hotelSeaShore, "hotel-kollol": hotelKollol, "your-hotel": yourHotel };
+const PROFILES = { "white-orchid": whiteOrchid, "hotel-sea-shore": hotelSeaShore, "hotel-kollol": hotelKollol, "your-hotel": yourHotel, "hotel-base-template": hotelBaseTemplate };
 const key = process.env.NEXT_PUBLIC_HOTEL || "white-orchid";
 if (!(key in PROFILES)) throw new Error(`NEXT_PUBLIC_HOTEL="${key}" is not one of: ${Object.keys(PROFILES).join(", ")}`);
 const P: Profile = PROFILES[key as keyof typeof PROFILES];
