@@ -1,20 +1,33 @@
 // Blank hotel template: the Kollol layout (front-view hero, rooms, story, dining, live-music booking, offers)
-// with placeholder text and labelled grey photo slots, for showing a hotel what their own site would look like.
+// with placeholder text and demo photos, for showing a hotel what their own site would look like.
 // Copy this file, fill in the hotel's facts and photos, and add it to PROFILES in src/lib/hotel.ts.
 import type { Front, LiveMusic, Room, Theme } from "@/lib/hotel";
 
-// A grey slot that says which photo goes there; swap for the hotel's real image URL.
-const slot = (label: string) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><rect width="1200" height="900" fill="#d9d6d0"/><rect x="24" y="24" width="1152" height="852" fill="none" stroke="#a8a39a" stroke-width="4" stroke-dasharray="18 14"/><text x="600" y="440" text-anchor="middle" font-family="sans-serif" font-size="44" fill="#6f6a62">${label}</text><text x="600" y="500" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#8d887f">Photo goes here</text></svg>`,
-  )}`;
+// Demo photos are free Unsplash images (unsplash.com/license), not of any real hotel; swap in the hotel's own.
+const u = (id: string) => `https://images.unsplash.com/photo-${id}?w=1200&q=75&auto=format&fit=crop`;
+const slot = (label: string) => PHOTOS[label];
+const PHOTOS: Record<string, string> = {
+  "Front of the hotel": u("1621293954908-907159247fc8"),
+  "Room type one": u("1611892440504-42a792e24d32"),
+  "Room type two": u("1779870458288-95fd59cd2c5b"),
+  "Room type three": u("1793963050214-4e7a9468c709"),
+  "Entrance or lobby": u("1618773928121-c32242e63f39"),
+  "A room": u("1644589381769-0f5374a52720"),
+  Restaurant: u("1559339352-11d035aa65de"),
+  "Live music or events": u("1768508951405-10e83c4a2872"),
+  "Closing photo": u("1721617864119-611e4544ff07"),
+  "Café or bar": u("1770739538932-433941c1267e"),
+  "Live music": u("1609602126247-4ab7188b4aa1"),
+  "Package one": u("1776761603930-e4509e386fbf"),
+  "Package two": u("1582719508461-905c673771fd"),
+};
 
 export const HOTEL = {
   name: "Hotel Name",
   place: "Area, Cox's Bazar",
   legal: "Hotel Name Ltd.",
   facilities: "list the hotel's facilities here",
-  note: "Blank template. Every name, rate and photo is a placeholder.",
+  note: "Template. Every name, rate and photo is a placeholder.",
 };
 
 export const CONTACT = {
@@ -37,9 +50,9 @@ export const FACTS = [
 ];
 
 export const ROOMS: Room[] = [
-  { id: "deluxe", name: "Room Type One", word: "Rest", tagline: "One line about this room.", view: "View", count: 10, maxGuests: 2, allotment: 3, fromBdt: 5000, photo: slot("Room type one"), bg: "#3d3a36", text: "#f3f0ea" },
-  { id: "super-deluxe", name: "Room Type Two", word: "Seaside", tagline: "One line about this room.", view: "View", count: 10, maxGuests: 2, allotment: 3, fromBdt: 7000, photo: slot("Room type two"), bg: "#55504a", text: "#f3f0ea" },
-  { id: "family-room", name: "Room Type Three", word: "Family", tagline: "One line about this room.", view: "View", count: 5, maxGuests: 4, allotment: 2, fromBdt: 9000, photo: slot("Room type three"), bg: "#2c2a27", text: "#f3f0ea" },
+  { id: "deluxe", name: "Room Type One", word: "Rest", tagline: "One line about this room.", view: "View", count: 10, maxGuests: 2, allotment: 3, fromBdt: 5000, photo: slot("Room type one"), bg: "#2f6f73", text: "#f4efe6" },
+  { id: "super-deluxe", name: "Room Type Two", word: "Seaside", tagline: "One line about this room.", view: "View", count: 10, maxGuests: 2, allotment: 3, fromBdt: 7000, photo: slot("Room type two"), bg: "#9c5f36", text: "#fbf6ee" },
+  { id: "family-room", name: "Room Type Three", word: "Family", tagline: "One line about this room.", view: "View", count: 5, maxGuests: 4, allotment: 2, fromBdt: 9000, photo: slot("Room type three"), bg: "#1f2c45", text: "#efe4cf" },
 ];
 
 export const STORY = [
@@ -63,18 +76,17 @@ export const OFFERS = [
   { name: "Package Two", price: "৳00,000", unit: "3 days, 2 nights", points: ["What's included", "What's included", "What's included"], photo: slot("Package two") },
 ];
 
-// Neutral greys so the hotel's own brand colours can go in later.
 export const THEME: Theme = {
   serif: "dm-serif",
-  paper: "#f7f6f3",
-  sand: "#ecebe7",
-  ink: "#1f1e1c",
-  accent: "#3d3a36",
-  accentDark: "#2c2a27",
-  onAccent: "#f3f0ea",
-  deep: "#24221f",
-  deepText: "#e6e1d6",
-  warm: "#8d887f",
+  paper: "#faf8f4",
+  sand: "#ece6da",
+  ink: "#1c2430",
+  accent: "#2f6f73",
+  accentDark: "#265c60",
+  onAccent: "#f4efe6",
+  deep: "#1f2c45",
+  deepText: "#efe4cf",
+  warm: "#b4574b",
 };
 
 export const FRONT: Front = {
